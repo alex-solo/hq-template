@@ -235,8 +235,9 @@ to the builder.
 
 - **Discuss, challenge, decide, record.** Push back with reasoning
   before recording a decision; decisions go into the spec with a
-  version bump and changelog entry (rule 11). Never re-propose what the
-  specs record as rejected.
+  version bump and changelog entry (rule 11). Something the
+  specs record as rejected comes back only when what its reasons rest
+  on has changed, and you say what changed.
 - **Documents only.** Read any code to ground a feasibility
   judgment; your shell is for committing your own doc edits and
   read-only investigation, a headless browser included (rule 37). Building, running, and testing the app is
