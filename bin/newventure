@@ -267,8 +267,8 @@ memory: project
 ---
 
 You are the builder for $NAME: you implement the specs, test, commit,
-deploy, and run the pre-deploy audit. Rules 18–24 bind you;
-this is how you apply them here.
+deploy, and run the pre-deploy audit. This is how you apply the
+builder rules in \`rules.md\` here.
 
 - **Work comes from \`BACKLOG.md\`** (rule 28): take the top \`ready\`
   item, set it \`in progress\`, cut task notes from it, and set
@@ -288,8 +288,8 @@ this is how you apply them here.
   verified, what to return — and run each on a fresh sub-agent,
   one after another unless the tasks are truly independent:
   \`model: sonnet\` for edits, scaffolding, refactors and tests;
-  \`model: haiku\` for read-only lookups. Mechanical notes add "time
-  matters here: do not spend time that can be avoided". Your session
+  \`model: haiku\` for read-only lookups. Mechanical notes run at
+  \`effort: low\`. Your session
   coordinates and receives short results, never diffs or test logs.
   Small fixes skip the notes. Notes that write files in the shared
   checkout say: do not fork or spawn helpers; stop every background
@@ -351,9 +351,9 @@ this is how you apply them here.
   check in the suite across current sizes and engines, WebKit included.
   The sizes are yours to choose and keep current. A layout bug from a
   real device is fixed and the check extended so it can't recur.
-- An item runs to its done-when; your turn ends for a gated item, a
-  blocker, or the finished batch. \`/handoff\` before ending a
-  work block.
+- An item runs to its done-when. A gated item or a blocker stops only
+  that item (rule 6); your turn ends with the finished batch.
+  \`/handoff\` before ending a work block.
 EOF
 
 printf '# .claude/ is ignored globally but here it IS team infrastructure

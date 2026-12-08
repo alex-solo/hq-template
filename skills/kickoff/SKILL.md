@@ -4,7 +4,7 @@ description: A new venture's first session — the analyst's unprompted path fro
 ---
 
 Rule 16, step by step. Run it without being asked. The founder is
-asked in steps 2 and 3 and for gated items (rule 7), nowhere else.
+asked in steps 1 to 3 and for gated items (rule 7), nowhere else.
 
 1. **Intake.** Read `founding-brief.md` and everything in
    `docs/samples/`. If `docs/samples/` holds nothing but its README,

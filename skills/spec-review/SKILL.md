@@ -1,6 +1,6 @@
 ---
 name: spec-review
-description: "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Complements the bundled /code-review (bug hunt); this one checks fidelity. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\". In builder sessions this is half of the charter's pre-deploy phase audit — invoke it before deploying any phase that changes user-facing behavior."
+description: "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Complements the bundled /code-review (bug hunt); this one checks fidelity. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\". In builder sessions it is half of the pre-deploy full audit (rule 21)."
 ---
 
 > Adapted from [mattpocock/skills](https://github.com/mattpocock/skills)
@@ -11,7 +11,7 @@ description: "Review the changes since a fixed point (commit, branch, tag, or me
 > discovery uses this system's spec docs instead of an issue tracker
 > (step 2).
 >
-> House note — **builder sessions**: the charter's **pre-deploy phase
+> House note — **builder sessions**: the charter's **pre-deploy
 > audit** is this skill plus the bundled `/code-review`. Before a deploy
 > that rule 21 sends to the full audit (logic, data or schema, AI
 > prompts, auth, scoping, secrets, money): run
@@ -22,9 +22,9 @@ description: "Review the changes since a fixed point (commit, branch, tag, or me
 > points — never a sweep of the whole application unless rule 21 calls
 > for one. The audit's value is its fresh
 > context; running it inside the session that wrote the code defeats
-> the point. Findings
-> are fixed or recorded per rule 21, and the `TEAM.md` note says what
-> the audit found and what was fixed or recorded — no spend bookkeeping.
+> the point. Every finding is fixed in the batch (rules 21, 38), and
+> the `TEAM.md` note says what the audit found and what was fixed — no
+> spend bookkeeping.
 
 Two-axis review of the diff between `HEAD` and a fixed point the user supplies:
 
@@ -85,13 +85,13 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 
 - The full diff command and commit list.
 - The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full (the sub-agent has no other access to it).
-- The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Every hunk considered. Under 400 words."
+- The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Every hunk considered. One line per finding, with its quote."
 
 **Spec sub-agent prompt** should include:
 
 - The diff command and commit list.
 - The path or fetched contents of the spec.
-- The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Every requirement in the cited section considered. Under 400 words."
+- The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Every requirement in the cited section considered. One line per finding."
 
 If the spec is missing, skip the Spec sub-agent and note this in the final report.
 

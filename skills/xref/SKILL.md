@@ -25,9 +25,11 @@ invocations, old flag syntax, and short phrases stating the old behavior
 
 ## 2. Grep the whole estate for every old token
 
-Scope: both business repos (hq + all ventures), `~/.zshrc`, and the
-Claude project memory dirs (`~/.claude/projects/*/memory/`). Exclude
-`.git/`. For each hit, one of exactly two outcomes:
+Scope: both business repos (hq + all ventures), excluding `.git/`;
+nothing outside them is read (hq `CLAUDE.md`). A change that also
+needs a line `hq setup` wrote outside them (shell rc, crontab) is
+named in the report for the founder. For each hit, one of exactly two
+outcomes:
 - **update it**, or
 - **consciously exempt it** — journal/changelog/TEAM.md *entries* record
   history and must NOT be rewritten to match the present. Headers and

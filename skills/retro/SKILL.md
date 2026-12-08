@@ -6,7 +6,8 @@ disable-model-invocation: true
 
 > Adapted from [mattpocock/skills](https://github.com/mattpocock/skills)
 > (MIT), rewritten for the hq team structure: per-venture CLAUDE.md +
-> living specs, machine-wide skills in hq/skills, TEAM.md journals,
+> living specs, shared skills in hq/skills linked into each project,
+> TEAM.md journals,
 > role-based sessions. There is no separate reviewer agent or
 > CODING_STANDARDS.md here — judgement rules live in CLAUDE.md, and
 > mechanical rules should become checks.
